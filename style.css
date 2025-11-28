@@ -1,0 +1,313 @@
+
+
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans&display=swap");
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css");
+
+/* GENEL RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
+
+:root {
+  --black: #1c2a39;
+  --gray: #5c6a79;
+  --purple: #4c3db2;
+  --transition: all 250ms ease-in-out;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  height: 120px;
+  width: 80%;
+  margin-left: 10%;
+}
+
+.navbar .title {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.menu,
+.menu__icons {
+  list-style-type: none;
+  display: flex;
+  flex-direction: row;
+  font-size: 20px;
+  color: var(--gray);
+  cursor: pointer;
+}
+
+.menu li,
+.menu__icons li {
+  margin: 0 10px;
+}
+
+.menu .active {
+  color: var(--black);
+  font-weight: bold;
+}
+
+.menu__icons li {
+  color: var(--black);
+}
+
+.basket__icon {
+  position: relative;
+}
+
+.basket__count {
+  position: absolute;
+  right: -0.7rem;
+  bottom: 0;
+  width: 20px;
+  height: 20px;
+  background-color: var(--black);
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.basket__count:empty {
+  display: none;
+}
+
+/* SLIDER */
+.slider {
+  width: 80%;
+  margin: auto;
+  height: 600px;
+}
+
+.slider img {
+  height: 600px;
+}
+
+/* STORE */
+.store {
+  width: 80%;
+  margin-left: 10%;
+}
+
+/* BOOK */
+.book__card {
+  height: 400px;
+}
+
+.book__card img {
+  height: 400px;
+}
+
+.fos {
+  font-family: "Open Sans", sans-serif;
+}
+
+.gray {
+  color: var(--gray);
+}
+
+.black {
+  color: var(--black);
+}
+
+.fw-bold {
+  font-weight: bold;
+}
+
+/* YILDIZ */
+.book__star-rate .bi-star,
+.bi-star-fill {
+  color: #eeedf5;
+  font-size: 1.2rem;
+  margin-right: 5px;
+}
+
+.book__star-rate .bi-star-fill.active {
+  color: #f2c94c;
+}
+
+/* AÇIKLAMA KISMI */
+.book__description {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* FİYAT */
+.old__price {
+  text-decoration: line-through;
+  color: #bdbdbd;
+}
+
+/* BUTON */
+.btn__purple {
+  cursor: pointer;
+  border: 2px solid var(--purple);
+  color: var(--purple);
+  font-size: 1rem;
+  font-weight: bold;
+  background-color: transparent;
+  padding: 5px 0;
+  transition: var(--transition);
+}
+
+.btn__purple:hover {
+  background-color: var(--purple);
+  color: white;
+}
+
+/* FİLTRE */
+.filter__background {
+  position: absolute;
+  left: 0;
+  width: 600px;
+  height: 900px;
+  background-color: #efeef6;
+  z-index: -1;
+}
+
+.filter {
+  position: absolute;
+  list-style-type: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 650px;
+  justify-content: center;
+}
+
+.filter li {
+  color: var(--gray);
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  cursor: pointer;
+}
+
+.filter li:hover {
+  color: var(--purple);
+}
+
+.filter li.active {
+  color: var(--purple);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.filter li.active::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--purple);
+  position: absolute;
+  left: -5px;
+  margin-top: 12px;
+}
+
+/* BASKET MODAL */
+.basket__modal {
+  opacity: 0;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background-color: #5c6a7950;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  transition: var(--transition);
+}
+
+.basket__modal.active {
+  opacity: 1;
+  z-index: 999;
+}
+
+/* SEPET - HATASIZ GÜNCELLENDİ */
+.basket__items {
+  position: relative;
+  width: 0;
+  background-color: white;
+  height: 100%;
+  float: right;
+  transition: var(--transition);
+}
+
+.basket__modal.active .basket__items {
+  width: 450px;
+}
+
+.basket__items .bi-x {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 2.5rem;
+  cursor: pointer;
+}
+
+.basket__title {
+  text-align: center;
+  margin-top: 5rem;
+  font-weight: bold;
+}
+
+.basket__list {
+  list-style-type: none;
+  padding: 0 10px;
+  margin-top: 3rem;
+  max-height: 650px;
+  overflow-y: auto;
+}
+
+.basket__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.basket__item-info {
+  width: 254px;
+}
+
+.book__name {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.book__price {
+  font-size: 16px;
+}
+
+.book__remove {
+  cursor: pointer;
+  color: var(--gray);
+}
+
+.basket__total {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  bottom: 5%;
+  width: inherit;
+  align-items: center;
+}
+
+.basket__total button {
+  width: 250px;
+}
